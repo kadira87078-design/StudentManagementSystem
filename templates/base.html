@@ -1,0 +1,147 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Student Management System for managing students and courses.">
+    <meta name="theme-color" content="#0b1220">
+    <title>{% block title %}Student Management System{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+            <div class="sidebar__header">
+                <a class="brand" href="{% url 'home' %}" aria-label="Student Management System home">
+                    <span class="brand__mark" aria-hidden="true">SM</span>
+                    <span class="brand__text">
+                        <span class="brand__title">Student</span>
+                        <span class="brand__subtitle">Management System</span>
+                    </span>
+                </a>
+
+                <button class="icon-button sidebar__close" type="button"
+                        data-sidebar-close aria-label="Close navigation">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" aria-hidden="true">
+                        <path d="M6 6l12 12M18 6L6 18"/>
+                    </svg>
+                </button>
+            </div>
+
+            {% with current_url=request.resolver_match.url_name current_app=request.resolver_match.app_name %}
+            <nav class="sidebar__nav" aria-label="Main menu">
+                <p class="nav-label">Workspace</p>
+
+                <a class="nav-link{% if current_url == 'home' %} is-active{% endif %}"
+                   href="{% url 'home' %}"
+                   {% if current_url == 'home' %}aria-current="page"{% endif %}>
+                    <svg class="nav-link__icon" width="20" height="20" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                        <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                        <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                        <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+
+                <a class="nav-link{% if current_app == 'students' %} is-active{% endif %}"
+                   href="{% url 'students:students' %}"
+                   {% if current_app == 'students' %}aria-current="page"{% endif %}>
+                    <svg class="nav-link__icon" width="20" height="20" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                    <span>Students</span>
+                </a>
+
+                <a class="nav-link{% if current_app == 'courses' %} is-active{% endif %}"
+                   href="{% url 'courses:courses' %}"
+                   {% if current_app == 'courses' %}aria-current="page"{% endif %}>
+                    <svg class="nav-link__icon" width="20" height="20" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                        <path d="M8 7h8M8 11h6"/>
+                    </svg>
+                    <span>Courses</span>
+                </a>
+            </nav>
+            {% endwith %}
+
+            <div class="sidebar__footer">
+                <div class="sidebar-card">
+                    <span class="sidebar-card__label">Learning project</span>
+                    <p class="sidebar-card__title">Student Management</p>
+                    <span class="sidebar-card__meta">Django &middot; SQLite</span>
+                </div>
+                <p class="sidebar__version">Built for learning</p>
+            </div>
+        </aside>
+
+        <div class="sidebar-overlay" data-sidebar-overlay aria-hidden="true"></div>
+
+        <div class="main-column">
+            <header class="topbar">
+                <button class="icon-button sidebar-toggle" type="button"
+                        data-sidebar-toggle aria-controls="sidebar"
+                        aria-expanded="false" aria-label="Open navigation">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" aria-hidden="true">
+                        <path d="M4 7h16M4 12h16M4 17h16"/>
+                    </svg>
+                </button>
+
+                <div class="topbar__heading">
+                    <p class="topbar__eyebrow">{% block page_eyebrow %}Student Management{% endblock %}</p>
+                    <h1 class="topbar__title">{% block page_title %}Dashboard{% endblock %}</h1>
+                </div>
+
+                <div class="topbar__actions">
+                    <span class="topbar__date">{% now "D, M j, Y" %}</span>
+                    <span class="status-pill">
+                        <span class="status-pill__dot" aria-hidden="true"></span>
+                        Learning project
+                    </span>
+                    {% block page_actions %}{% endblock %}
+                </div>
+            </header>
+
+            <main class="content" id="main-content" tabindex="-1">
+                {% if messages %}
+                <div class="messages" aria-live="polite">
+                    {% for message in messages %}
+                    <div class="message{% if message.tags %} message--{{ message.tags }}{% endif %}">
+                        {{ message }}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                {% block content %}{% endblock %}
+            </main>
+
+            <footer class="footer">
+                <span>&copy; {% now "Y" %} Student Management System</span>
+                <span class="footer__meta">Built with Django</span>
+            </footer>
+        </div>
+    </div>
+
+    <script src="{% static 'js/main.js' %}" defer></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

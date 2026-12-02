@@ -1,0 +1,183 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Add Student | Student Management System{% endblock %}
+{% block page_eyebrow %}Students{% endblock %}
+{% block page_title %}Add Student{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/students.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="page-stack students-page">
+    <a class="student-back-link" href="{% url 'students:students' %}">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5M11 18l-6-6 6-6"/>
+        </svg>
+        Back to students
+    </a>
+
+    <div class="student-form-layout">
+        <section class="card student-form-card" aria-labelledby="student-form-title">
+            <div class="card__header">
+                <div>
+                    <h2 class="card__title" id="student-form-title">Student details</h2>
+                    <p class="card__subtitle">
+                        Register a student and connect them to an existing course.
+                    </p>
+                </div>
+            </div>
+
+            {% if not has_courses %}
+            <div class="student-callout" role="status">
+                <span class="student-callout__icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M12 8v4M12 16h.01"/>
+                    </svg>
+                </span>
+                <div class="student-callout__body">
+                    <p class="student-callout__title">A course is required first</p>
+                    <p class="student-callout__text">
+                        Create a course before saving a student so they can be assigned to it.
+                    </p>
+                </div>
+                <a class="student-callout__link" href="{% url 'courses:course_add' %}">Add Course</a>
+            </div>
+            {% endif %}
+
+            <form class="student-form" method="post">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                <div class="student-alert" role="alert">
+                    {{ form.non_field_errors }}
+                </div>
+                {% endif %}
+
+                <div class="student-form-grid">
+                    <div class="student-field student-field--full{% if form.name.errors %} student-field--error{% endif %}">
+                        <div class="student-label-row">
+                            <label class="student-label" for="{{ form.name.id_for_label }}">
+                                {{ form.name.label }}
+                            </label>
+                            <span class="student-label__hint">Required</span>
+                        </div>
+                        {{ form.name }}
+                        {% if form.name.errors %}
+                        <div class="student-error" role="alert">
+                            {{ form.name.errors }}
+                        </div>
+                        {% endif %}
+                        {% if form.name.help_text %}
+                        <p class="student-help">{{ form.name.help_text }}</p>
+                        {% endif %}
+                    </div>
+
+                    <div class="student-field{% if form.email.errors %} student-field--error{% endif %}">
+                        <div class="student-label-row">
+                            <label class="student-label" for="{{ form.email.id_for_label }}">
+                                {{ form.email.label }}
+                            </label>
+                            <span class="student-label__hint">Required</span>
+                        </div>
+                        {{ form.email }}
+                        {% if form.email.errors %}
+                        <div class="student-error" role="alert">
+                            {{ form.email.errors }}
+                        </div>
+                        {% endif %}
+                        {% if form.email.help_text %}
+                        <p class="student-help">{{ form.email.help_text }}</p>
+                        {% endif %}
+                    </div>
+
+                    <div class="student-field{% if form.age.errors %} student-field--error{% endif %}">
+                        <div class="student-label-row">
+                            <label class="student-label" for="{{ form.age.id_for_label }}">
+                                {{ form.age.label }}
+                            </label>
+                            <span class="student-label__hint">Required</span>
+                        </div>
+                        {{ form.age }}
+                        {% if form.age.errors %}
+                        <div class="student-error" role="alert">
+                            {{ form.age.errors }}
+                        </div>
+                        {% endif %}
+                        {% if form.age.help_text %}
+                        <p class="student-help">{{ form.age.help_text }}</p>
+                        {% endif %}
+                    </div>
+
+                    <div class="student-field student-field--full{% if form.course.errors %} student-field--error{% endif %}">
+                        <div class="student-label-row">
+                            <label class="student-label" for="{{ form.course.id_for_label }}">
+                                {{ form.course.label }}
+                            </label>
+                            <span class="student-label__hint">Required</span>
+                        </div>
+                        {{ form.course }}
+                        {% if form.course.errors %}
+                        <div class="student-error" role="alert">
+                            {{ form.course.errors }}
+                        </div>
+                        {% endif %}
+                        {% if form.course.help_text %}
+                        <p class="student-help">{{ form.course.help_text }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="student-actions">
+                    <a class="btn btn--secondary" href="{% url 'students:students' %}">Cancel</a>
+                    <button class="btn btn--primary" type="submit">Save Student</button>
+                </div>
+            </form>
+        </section>
+
+        <aside class="card student-form-aside" aria-labelledby="student-help-title">
+            <span class="student-form-aside__icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M19 8v6M22 11h-6"/>
+                </svg>
+            </span>
+            <h2 class="student-form-aside__title" id="student-help-title">Registration checklist</h2>
+            <p class="student-form-aside__text">
+                A complete record keeps the student directory accurate and easy to use.
+            </p>
+            <ul class="student-tips">
+                <li>
+                    <span class="student-tips__number" aria-hidden="true">1</span>
+                    <span>Use a valid email address that no other student uses.</span>
+                </li>
+                <li>
+                    <span class="student-tips__number" aria-hidden="true">2</span>
+                    <span>Enter an age between 1 and 120.</span>
+                </li>
+                <li>
+                    <span class="student-tips__number" aria-hidden="true">3</span>
+                    <span>Assign the student to an existing course.</span>
+                </li>
+            </ul>
+            <a class="student-aside-link" href="{% url 'courses:courses' %}">
+                Manage courses
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6"/>
+                </svg>
+            </a>
+        </aside>
+    </div>
+</div>
+{% endblock %}

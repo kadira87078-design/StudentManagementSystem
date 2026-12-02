@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Delete Course | Student Management System{% endblock %}
+{% block page_eyebrow %}Courses{% endblock %}
+{% block page_title %}Delete Course{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/courses.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="page-stack courses-page">
+    <a class="course-back-link" href="{% url 'courses:courses' %}">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5M11 18l-6-6 6-6"/>
+        </svg>
+        Back to courses
+    </a>
+
+    <section class="card course-delete-card" aria-labelledby="course-delete-title">
+        <span class="course-delete-card__icon{% if student_count %} course-delete-card__icon--blocked{% endif %}"
+              aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 6h18"/>
+                <path d="M8 6V4h8v2"/>
+                <path d="M19 6l-1 14H6L5 6"/>
+                <path d="M10 11v5M14 11v5"/>
+            </svg>
+        </span>
+
+        {% if student_count %}
+        <p class="course-delete-card__eyebrow course-delete-card__eyebrow--blocked">
+            Action blocked
+        </p>
+        <h2 class="course-delete-card__title" id="course-delete-title">
+            &ldquo;{{ course.name }}&rdquo; cannot be deleted
+        </h2>
+        <p class="course-delete-card__text">
+            This course has {{ student_count }} enrolled
+            student{{ student_count|pluralize }}. Reassign or remove
+            {{ student_count|pluralize:"that student,those students" }}
+            before deleting the course.
+        </p>
+
+        <dl class="course-delete-details">
+            <div>
+                <dt>Course</dt>
+                <dd>{{ course.name }}</dd>
+            </div>
+            <div>
+                <dt>Enrolled students</dt>
+                <dd>{{ student_count }}</dd>
+            </div>
+        </dl>
+
+        <div class="course-delete-actions">
+            <a class="btn btn--secondary" href="{% url 'courses:courses' %}">Cancel</a>
+            <a class="btn btn--primary" href="{% url 'students:students' %}">View Students</a>
+        </div>
+        {% else %}
+        <p class="course-delete-card__eyebrow">Confirmation required</p>
+        <h2 class="course-delete-card__title" id="course-delete-title">
+            Delete &ldquo;{{ course.name }}&rdquo;?
+        </h2>
+        <p class="course-delete-card__text">
+            This course is not assigned to any students. You can remove it from
+            the course catalog.
+        </p>
+
+        <dl class="course-delete-details">
+            <div>
+                <dt>Course</dt>
+                <dd>{{ course.name }}</dd>
+            </div>
+            <div>
+                <dt>Description</dt>
+                <dd>
+                    {% if course.description %}
+                        {{ course.description|linebreaksbr }}
+                    {% else %}
+                        No description provided.
+                    {% endif %}
+                </dd>
+            </div>
+        </dl>
+
+        <div class="course-delete-warning" role="note">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/>
+                <path d="M12 9v4M12 17h.01"/>
+            </svg>
+            <p><strong>This action cannot be undone.</strong> The course will be permanently deleted.</p>
+        </div>
+
+        <form class="course-delete-actions" method="post">
+            {% csrf_token %}
+            <a class="btn btn--secondary" href="{% url 'courses:courses' %}">Cancel</a>
+            <button class="btn btn--danger" type="submit">Confirm Delete</button>
+        </form>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

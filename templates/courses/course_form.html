@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Add Course | Student Management System{% endblock %}
+{% block page_eyebrow %}Courses{% endblock %}
+{% block page_title %}Add Course{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/courses.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="page-stack courses-page">
+    <a class="course-back-link" href="{% url 'courses:courses' %}">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5M11 18l-6-6 6-6"/>
+        </svg>
+        Back to courses
+    </a>
+
+    <div class="course-form-layout">
+        <section class="card course-form-card" aria-labelledby="course-form-title">
+            <div class="card__header">
+                <div>
+                    <h2 class="card__title" id="course-form-title">Course details</h2>
+                    <p class="card__subtitle">
+                        Add a course so students can be enrolled in it later.
+                    </p>
+                </div>
+            </div>
+
+            <form class="course-form" method="post">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                <div class="form-alert" role="alert">
+                    {{ form.non_field_errors }}
+                </div>
+                {% endif %}
+
+                <div class="form-field{% if form.name.errors %} form-field--error{% endif %}">
+                    <div class="form-label-row">
+                        <label class="form-label" for="{{ form.name.id_for_label }}">
+                            {{ form.name.label }}
+                        </label>
+                        <span class="form-label__hint">Required</span>
+                    </div>
+                    {{ form.name }}
+                    {% if form.name.errors %}
+                    <div class="form-error" role="alert">
+                        {{ form.name.errors }}
+                    </div>
+                    {% endif %}
+                    {% if form.name.help_text %}
+                    <p class="form-help">{{ form.name.help_text }}</p>
+                    {% endif %}
+                </div>
+
+                <div class="form-field{% if form.description.errors %} form-field--error{% endif %}">
+                    <div class="form-label-row">
+                        <label class="form-label" for="{{ form.description.id_for_label }}">
+                            {{ form.description.label }}
+                        </label>
+                        <span class="form-label__hint">Optional</span>
+                    </div>
+                    {{ form.description }}
+                    {% if form.description.errors %}
+                    <div class="form-error" role="alert">
+                        {{ form.description.errors }}
+                    </div>
+                    {% endif %}
+                    {% if form.description.help_text %}
+                    <p class="form-help">{{ form.description.help_text }}</p>
+                    {% endif %}
+                </div>
+
+                <div class="form-actions">
+                    <a class="btn btn--secondary" href="{% url 'courses:courses' %}">Cancel</a>
+                    <button class="btn btn--primary" type="submit">Save Course</button>
+                </div>
+            </form>
+        </section>
+
+        <aside class="card course-form-aside" aria-labelledby="course-help-title">
+            <span class="course-form-aside__icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 18h6"/>
+                    <path d="M10 22h4"/>
+                    <path d="M15.09 14c.18-1.2.72-1.86 1.41-2.59A5 5 0 1 0 7.5 11.41C8.18 12.14 8.73 12.8 8.91 14"/>
+                </svg>
+            </span>
+            <h2 class="course-form-aside__title" id="course-help-title">Keep it clear</h2>
+            <p class="course-form-aside__text">
+                A concise, well-described course catalog is easier for everyone to use.
+            </p>
+            <ul class="course-tips">
+                <li>
+                    <span class="course-tips__number" aria-hidden="true">1</span>
+                    <span>Use a unique name that is easy to recognize.</span>
+                </li>
+                <li>
+                    <span class="course-tips__number" aria-hidden="true">2</span>
+                    <span>Describe the main topics students will study.</span>
+                </li>
+                <li>
+                    <span class="course-tips__number" aria-hidden="true">3</span>
+                    <span>You can leave the description blank if needed.</span>
+                </li>
+            </ul>
+        </aside>
+    </div>
+</div>
+{% endblock %}

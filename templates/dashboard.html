@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Dashboard | Student Management System{% endblock %}
+{% block page_eyebrow %}Overview{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="page-stack dashboard">
+    <section class="dashboard-hero" aria-labelledby="dashboard-welcome">
+        <div class="dashboard-hero__content">
+            <p class="dashboard-hero__eyebrow">Student Management</p>
+            <h2 class="dashboard-hero__title" id="dashboard-welcome">
+                Your student records at a glance
+            </h2>
+            <p class="dashboard-hero__text">
+                Keep students and courses organized from one simple, focused workspace.
+            </p>
+        </div>
+
+        <div class="dashboard-hero__actions">
+            <a class="btn btn--primary" href="{% url 'students:student_add' %}">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14"/>
+                </svg>
+                Add Student
+            </a>
+            <a class="btn btn--secondary" href="{% url 'courses:course_add' %}">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14"/>
+                </svg>
+                Add Course
+            </a>
+        </div>
+    </section>
+
+    <section class="stats-grid" aria-label="Dashboard totals">
+        <article class="stat-card">
+            <span class="stat-card__icon stat-card__icon--students" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+            </span>
+            <div class="stat-card__body">
+                <p class="stat-card__label">Total Students</p>
+                <p class="stat-card__value">{{ student_count }}</p>
+                <p class="stat-card__meta">Registered student records</p>
+            </div>
+        </article>
+
+        <article class="stat-card">
+            <span class="stat-card__icon stat-card__icon--courses" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                    <path d="M8 7h8M8 11h6"/>
+                </svg>
+            </span>
+            <div class="stat-card__body">
+                <p class="stat-card__label">Total Courses</p>
+                <p class="stat-card__value">{{ course_count }}</p>
+                <p class="stat-card__meta">Available course records</p>
+            </div>
+        </article>
+    </section>
+
+    <section class="card dashboard-panel" aria-labelledby="recent-students-title">
+        <div class="card__header">
+            <div>
+                <h2 class="card__title" id="recent-students-title">Recent Students</h2>
+                <p class="card__subtitle">The five most recently added student records.</p>
+            </div>
+            <span class="panel-count">{{ student_count }} total</span>
+        </div>
+
+        {% if recent_students %}
+        <ul class="student-list">
+            {% for student in recent_students %}
+            <li class="student-row">
+                <div class="student-row__identity">
+                    <span class="student-avatar" aria-hidden="true">
+                        {{ student.name|slice:":1"|upper }}
+                    </span>
+                    <div class="student-row__details">
+                        <span class="student-row__name">{{ student.name }}</span>
+                        <span class="student-row__email">{{ student.email }}</span>
+                    </div>
+                </div>
+                <span class="course-badge">{{ student.course.name }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <div class="empty-state">
+            <span class="empty-state__icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+            </span>
+            <h3>No students yet</h3>
+            <p>Add a course and register your first student to get started.</p>
+            <div class="empty-state__actions">
+                <a class="btn btn--primary" href="{% url 'students:student_add' %}">Add Student</a>
+                <a class="btn btn--secondary" href="{% url 'courses:course_add' %}">Add Course</a>
+            </div>
+        </div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

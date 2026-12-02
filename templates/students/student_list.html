@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Students | Student Management System{% endblock %}
+{% block page_eyebrow %}People{% endblock %}
+{% block page_title %}Students{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/students.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="page-stack students-page">
+    <section class="students-toolbar" aria-labelledby="student-directory-title">
+        <div class="students-toolbar__copy">
+            <p class="students-toolbar__eyebrow">Student directory</p>
+            <h2 class="students-toolbar__title" id="student-directory-title">Manage your students</h2>
+            <p class="students-toolbar__text">
+                Register students and assign each one to an existing course.
+            </p>
+        </div>
+
+        <a class="btn btn--primary" href="{% url 'students:student_add' %}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14"/>
+            </svg>
+            Add Student
+        </a>
+    </section>
+
+    {% if students %}
+    <section class="card student-panel" aria-labelledby="all-students-title">
+        <div class="card__header student-panel__header">
+            <div>
+                <h2 class="card__title" id="all-students-title">All students</h2>
+                <p class="card__subtitle">Everyone currently registered in the system.</p>
+            </div>
+            <span class="student-count">
+                {{ students|length }} student{{ students|length|pluralize }}
+            </span>
+        </div>
+
+        <div class="student-table-wrap">
+            <table class="student-table">
+                <caption class="student-visually-hidden">
+                    Registered students with their email, age, course, and available actions
+                </caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Student</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">Age</th>
+                        <th scope="col">Course</th>
+                        <th scope="col" class="student-table__actions-heading">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td data-label="Student">
+                            <div class="student-identity">
+                                <span class="student-avatar" aria-hidden="true">
+                                    {{ student.name|slice:":1"|upper }}
+                                </span>
+                                <span class="student-name">{{ student.name }}</span>
+                            </div>
+                        </td>
+                        <td data-label="Email">
+                            <span class="student-email">{{ student.email }}</span>
+                        </td>
+                        <td data-label="Age">
+                            <span class="student-age">{{ student.age }}</span>
+                        </td>
+                        <td data-label="Course">
+                            <span class="student-course">{{ student.course.name }}</span>
+                        </td>
+                        <td class="student-table__actions" data-label="Actions">
+                            <div class="student-row-actions">
+                                <a class="student-action"
+                                   href="{% url 'students:student_edit' student.pk %}"
+                                   aria-label="Edit {{ student.name }}">Edit</a>
+                                <a class="student-action student-action--danger"
+                                   href="{% url 'students:student_delete' student.pk %}"
+                                   aria-label="Delete {{ student.name }}">Delete</a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+    {% else %}
+    <section class="card students-empty" aria-labelledby="students-empty-title">
+        <span class="students-empty__icon" aria-hidden="true">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.7"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+        </span>
+        <h2 id="students-empty-title">No students yet</h2>
+        <p>Add a course, then register your first student to begin building the directory.</p>
+        <a class="btn btn--primary" href="{% url 'students:student_add' %}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14"/>
+            </svg>
+            Add Student
+        </a>
+    </section>
+    {% endif %}
+</div>
+{% endblock %}

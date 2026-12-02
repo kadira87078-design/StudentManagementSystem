@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Courses | Student Management System{% endblock %}
+{% block page_eyebrow %}Academics{% endblock %}
+{% block page_title %}Courses{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/courses.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="page-stack courses-page">
+    <section class="courses-toolbar" aria-labelledby="course-catalog-title">
+        <div class="courses-toolbar__copy">
+            <p class="courses-toolbar__eyebrow">Course catalog</p>
+            <h2 class="courses-toolbar__title" id="course-catalog-title">Manage your courses</h2>
+            <p class="courses-toolbar__text">
+                Create the course options that students can be enrolled in.
+            </p>
+        </div>
+
+        <a class="btn btn--primary" href="{% url 'courses:course_add' %}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14"/>
+            </svg>
+            Add Course
+        </a>
+    </section>
+
+    {% if courses %}
+    <section class="card course-panel" aria-labelledby="all-courses-title">
+        <div class="card__header course-panel__header">
+            <div>
+                <h2 class="card__title" id="all-courses-title">All courses</h2>
+                <p class="card__subtitle">Every course currently available in the system.</p>
+            </div>
+            <span class="course-count">
+                {{ courses|length }} course{{ courses|length|pluralize }}
+            </span>
+        </div>
+
+        <ul class="course-list">
+            {% for course in courses %}
+            <li class="course-row">
+                <span class="course-row__mark" aria-hidden="true">
+                    {{ course.name|slice:":1"|upper }}
+                </span>
+                <div class="course-row__body">
+                    <h3 class="course-row__name">{{ course.name }}</h3>
+                    {% if course.description %}
+                    <p class="course-row__description">{{ course.description|linebreaksbr }}</p>
+                    {% else %}
+                    <p class="course-row__description course-row__description--empty">
+                        No description provided.
+                    </p>
+                    {% endif %}
+                </div>
+                <div class="course-row__actions">
+                    <a class="course-action"
+                       href="{% url 'courses:course_edit' course.pk %}"
+                       aria-label="Edit {{ course.name }}">Edit</a>
+                    <a class="course-action course-action--danger"
+                       href="{% url 'courses:course_delete' course.pk %}"
+                       aria-label="Delete {{ course.name }}">Delete</a>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+    {% else %}
+    <section class="card courses-empty" aria-labelledby="courses-empty-title">
+        <span class="courses-empty__icon" aria-hidden="true">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.7"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                <path d="M8 7h8M8 11h6"/>
+            </svg>
+        </span>
+        <h2 id="courses-empty-title">No courses yet</h2>
+        <p>Add your first course to begin building the course catalog.</p>
+        <a class="btn btn--primary" href="{% url 'courses:course_add' %}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14"/>
+            </svg>
+            Add Course
+        </a>
+    </section>
+    {% endif %}
+</div>
+{% endblock %}
